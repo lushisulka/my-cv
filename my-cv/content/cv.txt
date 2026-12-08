@@ -1,0 +1,35 @@
+# Engjellushe Sulka
+Junior Full-Stack Developer | MSc student in Information Systems
+
+## Profile
+Recent graduate in Economic Informatics with a passion for software development and web technologies. Quick learner with strong analytical and problem-solving skills, eager to contribute to team projects and grow technically.
+
+## Skills
+- React
+- Node.js
+- Nest.js
+- TypeScript
+- MERN stack
+- Git
+
+## Education
+- MSc in Information Systems in Economics, University of Tirana (Nov 2025 - Current)
+- Full-Stack Web Development, Holberton School Albania (Mar 2025 - Nov 2025)
+- Bachelor's Degree in Business Informatics, University of Tirana (Oct 2022 - Sep 2025)
+
+## Experience
+- Marketing and Admission Manager, Holberton School Albania (2026 - Current)
+  Promoting programs, engaging with prospective students, and assisting with enrollment.
+- Social Media Manager, Time Out Restaurant (2023 - 2024)
+  Managed social media presence, content planning, and engagement.
+
+## Projects
+- Car Rental Service: full-stack app with user and admin roles, booking and user profiles (React, NestJS, TypeScript).
+- Ecommerce Platform (Udemy course): MERN stack app with product management, cart and orders.
+
+## Languages
+- English - B2
+- Albanian - Native
+
+## Contact
+sulkaengjellushe5@gmail.com
