@@ -33,3 +33,6 @@ Recent graduate in Economic Informatics with a passion for software development 
 
 ## Contact
 sulkaengjellushe5@gmail.com
+
+## Certificates
+- Full-Stack Web Development, Holberton School Albania (2025)
