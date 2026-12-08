@@ -1,0 +1,245 @@
+/* ==========================================================
+   CV WEBSITE STYLES
+   Soft beige + dark gray, one accent color, Poppins font
+   ========================================================== */
+
+/* Load the Poppins font from Google Fonts (weights 400, 500, 600) */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+/* ---------- 1. VARIABLES ----------
+   Colors are stored here once, so you can change them in one place. */
+:root {
+  --bg: #f1ebe0;          /* soft beige page background */
+  --card: #faf7f1;        /* lighter beige for cards */
+  --text: #3a3a3c;        /* dark gray for main text */
+  --muted: #6e6e72;       /* lighter gray for dates and small text */
+  --border: #ddd4c4;      /* subtle beige border */
+  --accent: #2f6f6a;      /* the one accent color (deep teal) */
+}
+
+/* ---------- 2. RESET / BASE ---------- */
+
+/* Include padding and border in an element's width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling when clicking the nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", Arial, sans-serif; /* Arial is the fallback */
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---------- 3. CENTERED LAYOUT ----------
+   Header, main and footer all share the same max width of 800px
+   and are centered on the page. */
+header,
+main,
+footer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ---------- 4. HEADER ---------- */
+header {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* The title under your name */
+header > p {
+  margin: 0.5rem 0 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------- 5. NAVIGATION ---------- */
+nav {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Remove bullets and place the links in a row */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;            /* links wrap onto a new line on small screens */
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 6. SECTION CARDS ---------- */
+section {
+  margin-bottom: 1.5rem;
+  padding: 1.75rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  scroll-margin-top: 1rem;    /* keeps spacing at the top when jumping to a section */
+}
+
+/* Section titles (Education, Experience...) */
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Job and project titles */
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- 7. LISTS ---------- */
+section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;           /* remove default bullets */
+}
+
+section li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* No line after the last item in a list */
+section li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ---------- 8. ARTICLES (jobs and projects) ---------- */
+article {
+  margin-bottom: 1.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+article:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 9. TEXT DETAILS ---------- */
+
+/* Dates */
+span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Bold text (degree names) */
+strong {
+  font-weight: 600;
+}
+
+/* Links */
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 10. FOOTER ---------- */
+footer {
+  padding: 1rem 0 0.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- 11. RESPONSIVE (PHONES) ----------
+   These rules only apply when the screen is 600px wide or less. */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  header {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  /* Stack the nav links in a column so they are easy to tap */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 0.4rem 0;
+  }
+
+  section {
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
