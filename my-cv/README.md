@@ -12,7 +12,7 @@ Live site: https://lushisulka.github.io/my-cv/ ## Project structure
 - `scripts/stats.sh`: shell script that counts lines and words in cv.txt
 - `private/`: personal notes, ignored by Git
 
-## How to view it locally 1. Clone the repository: `git clone https://github.com/YOUR-USERNAME/my-cv.git`
+## How to view it locally 1. Clone the repository: `git clone https://github.com/lushisulka/my-cv.git`
 2. Open the folder: `cd my-cv`
 3. Open `index.html` in your browser.
 
