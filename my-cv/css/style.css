@@ -1,245 +1,436 @@
-/* ==========================================================
-   CV WEBSITE STYLES
-   Soft beige + dark gray, one accent color, Poppins font
-   ========================================================== */
 
-/* Load the Poppins font from Google Fonts (weights 400, 500, 600) */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+/* =========================================
+   1. GOOGLE FONT
+========================================= */
 
-/* ---------- 1. VARIABLES ----------
-   Colors are stored here once, so you can change them in one place. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
 :root {
-  --bg: #f1ebe0;          /* soft beige page background */
-  --card: #faf7f1;        /* lighter beige for cards */
-  --text: #3a3a3c;        /* dark gray for main text */
-  --muted: #6e6e72;       /* lighter gray for dates and small text */
-  --border: #ddd4c4;      /* subtle beige border */
-  --accent: #2f6f6a;      /* the one accent color (deep teal) */
+    --background: #080b16;
+    --surface: #111629;
+    --surface-light: #171e35;
+    --primary: #8b5cf6;
+    --secondary: #38bdf8;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
 }
 
-/* ---------- 2. RESET / BASE ---------- */
-
-/* Include padding and border in an element's width */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-/* Smooth scrolling when clicking the nav links */
-html {
-  scroll-behavior: smooth;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  padding: 1.5rem 1rem;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: "Poppins", Arial, sans-serif; /* Arial is the fallback */
-  font-size: 1rem;
-  line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
-/* ---------- 3. CENTERED LAYOUT ----------
-   Header, main and footer all share the same max width of 800px
-   and are centered on the page. */
-header,
-main,
-footer {
-  max-width: 800px;
-  margin: 0 auto;
+/* Subtle background glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(139, 92, 246, 0.12);
+    filter: blur(130px);
+    border-radius: 50%;
+    top: -200px;
+    left: -150px;
+    z-index: -1;
+    pointer-events: none;
 }
 
-/* ---------- 4. HEADER ---------- */
+
+/* =========================================
+   3. HEADER
+========================================= */
+
 header {
-  text-align: center;
-  padding: 2rem 1.5rem 1.5rem;
-  margin-bottom: 1.5rem;
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+    min-height: 420px;
+    padding: 90px 20px 65px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%,
+        rgba(139, 92, 246, 0.20),
+        transparent 60%);
+    border-bottom: 1px solid var(--border);
 }
 
-h1 {
-  margin: 0;
-  font-size: 2.25rem;
-  font-weight: 600;
-  line-height: 1.2;
+header h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #a78bfa,
+        #38bdf8
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: fadeIn 1s ease;
 }
 
-/* The title under your name */
 header > p {
-  margin: 0.5rem 0 0;
-  color: var(--accent);
-  font-weight: 500;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
 }
 
-/* ---------- 5. NAVIGATION ---------- */
-nav {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
 
-/* Remove bullets and place the links in a row */
+/* =========================================
+   4. NAVIGATION
+========================================= */
+
 nav ul {
-  display: flex;
-  flex-wrap: wrap;            /* links wrap onto a new line on small screens */
-  justify-content: center;
-  gap: 0.5rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
 }
 
 nav a {
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    transition: all 0.3s ease;
 }
 
 nav a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+    color: white;
+    background: rgba(139, 92, 246, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.15);
 }
 
-/* ---------- 6. SECTION CARDS ---------- */
+nav a:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   5. MAIN CONTENT
+========================================= */
+
+main {
+    max-width: 1050px;
+    width: 90%;
+    margin: 70px auto;
+}
+
+
+/* =========================================
+   6. SECTIONS
+========================================= */
+
 section {
-  margin-bottom: 1.5rem;
-  padding: 1.75rem;
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  scroll-margin-top: 1rem;    /* keeps spacing at the top when jumping to a section */
+    margin-bottom: 35px;
+    padding: 35px;
+    background: rgba(17, 22, 41, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-/* Section titles (Education, Experience...) */
-h2 {
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 600;
-  border-bottom: 2px solid var(--accent);
+section:hover {
+    border-color: rgba(139, 92, 246, 0.35);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    transform: translateY(-3px);
 }
 
-/* Job and project titles */
-h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.1rem;
-  font-weight: 600;
+section h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
 }
 
-p {
-  margin: 0 0 0.5rem;
+section h2::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
 }
 
-/* ---------- 7. LISTS ---------- */
+
+/* =========================================
+   7. EDUCATION & LANGUAGES
+========================================= */
+
 section ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;           /* remove default bullets */
+    list-style: none;
 }
 
-section li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border);
+section ul li {
+    position: relative;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background: var(--surface-light);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
 }
 
-/* No line after the last item in a list */
-section li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+section ul li:hover {
+    background: rgba(139, 92, 246, 0.12);
+    border-left-color: var(--secondary);
+    padding-left: 28px;
 }
 
-/* ---------- 8. ARTICLES (jobs and projects) ---------- */
+section ul li strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+section ul li span {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   8. EXPERIENCE & PROJECTS
+========================================= */
+
 article {
-  margin-bottom: 1.25rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--accent);
+    background: var(--surface-light);
+    padding: 25px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
 }
 
-article:last-child {
-  margin-bottom: 0;
+/* Gradient line on top of cards */
+
+article::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    transition: width 0.4s ease;
 }
 
-/* ---------- 9. TEXT DETAILS ---------- */
-
-/* Dates */
-span {
-  color: var(--muted);
-  font-size: 0.9rem;
+article:hover::before {
+    width: 100%;
 }
 
-/* Bold text (degree names) */
-strong {
-  font-weight: 600;
+article:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
-/* Links */
-a {
-  color: var(--accent);
+article h3 {
+    font-size: 1.2rem;
+    color: #c4b5fd;
+    margin-bottom: 10px;
 }
 
-a:hover {
-  text-decoration: none;
+article p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
 }
 
-/* Visible outline for keyboard users */
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+article p span {
+    color: var(--secondary);
+    font-weight: 600;
 }
 
-/* ---------- 10. FOOTER ---------- */
+
+/* =========================================
+   9. CONTACT
+========================================= */
+
+#contact {
+    text-align: center;
+}
+
+#contact p {
+    color: var(--text-muted);
+}
+
+#contact a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#contact a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
 footer {
-  padding: 1rem 0 0.5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    background: #0b1020;
 }
 
 footer p {
-  margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }
 
-/* ---------- 11. RESPONSIVE (PHONES) ----------
-   These rules only apply when the screen is 600px wide or less. */
-@media (max-width: 600px) {
-  body {
-    padding: 1rem 0.75rem;
-    font-size: 0.95rem;
-  }
 
-  header {
-    padding: 1.5rem 1rem 1rem;
-  }
+/* =========================================
+   11. ANIMATIONS
+========================================= */
 
-  h1 {
-    font-size: 1.75rem;
-  }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
 
-  /* Stack the nav links in a column so they are easy to tap */
-  nav ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-  }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-  nav a {
-    display: inline-block;
-    padding: 0.4rem 0;
-  }
 
-  section {
-    padding: 1.25rem 1rem;
-    border-radius: 12px;
-  }
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
 
-  h2 {
-    font-size: 1.25rem;
-  }
+@media (max-width: 768px) {
+
+    header {
+        padding: 65px 15px 45px;
+    }
+
+    header h1 {
+        letter-spacing: -1px;
+    }
+
+    header > p {
+        font-size: 0.95rem;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+
+    main {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    section {
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    section h2 {
+        font-size: 1.4rem;
+    }
+
+    article {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 2.3rem;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav a {
+        padding: 7px 10px;
+        font-size: 0.75rem;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    article h3 {
+        font-size: 1.05rem;
+    }
+}
+
+
+/* =========================================
+   13. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
